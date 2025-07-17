@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -206,7 +207,7 @@ namespace TraderGen.StockGen
 		/// <param name="forTile">Tile in which the transaction takes place.</param>
 		/// <param name="faction">Faction of the trader.</param>
 		/// <returns>Filtered out list of animals.</returns>
-		private List<PawnKindDef> AcceptablePawnKindDefs(int forTile, Faction faction = null)
+		private List<PawnKindDef> AcceptablePawnKindDefs(PlanetTile forTile, Faction faction = null)
 		{
 			if (!checkTemperature)
 			{
@@ -214,12 +215,12 @@ namespace TraderGen.StockGen
 			}
 
 			var tempTile = forTile;
-			if (tempTile == -1 && Find.AnyPlayerHomeMap != null)
+			if (tempTile == PlanetTile.Invalid && Find.AnyPlayerHomeMap != null)
 			{
 				tempTile = Find.AnyPlayerHomeMap.Tile;
 			}
 
-			if (tempTile != -1)
+			if (tempTile != PlanetTile.Invalid)
 			{
 				return pawnKindDefs.Where(def => Find.World.tileTemperatures.SeasonAndOutdoorTemperatureAcceptableFor(
 					tempTile,
@@ -229,12 +230,11 @@ namespace TraderGen.StockGen
 			return pawnKindDefs;
 		}
 
-		public override IEnumerable<Thing> GenerateThings(int forTile, Faction faction = null)
+		public override IEnumerable<Thing> GenerateThings(PlanetTile forTile, Faction faction = null)
 		{
 			UpdateCache();
-
 			var chosenPawnDefs = Algorithm.ChooseNWeightedRandomly(AcceptablePawnKindDefs(forTile),
-				def => StockGenerator_Animals.SelectionChanceFromWildnessCurve.Evaluate(def.RaceProps.wildness),
+				def => StockGenerator_Animals.SelectionChanceFromWildnessCurve.Evaluate(def.race.GetStatValueAbstract(StatDefOf.Wildness)),
 				kindCountRange.RandomInRange);
 
 			foreach (PawnKindDef pawnKindDef in chosenPawnDefs)

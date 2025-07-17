@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using TraderGen.StockModification;
 using Verse;
 
@@ -8,7 +9,7 @@ namespace TraderGen.Harmony
 	[HarmonyPatch(typeof(CompQuality), nameof(CompQuality.PostPostGeneratedForTrader))]
 	public static class CompQuality_PostPostGeneratedForTrader_Patch
 	{
-		internal static bool Prefix(CompQuality __instance, TraderKindDef trader, int forTile, Faction forFaction)
+		internal static bool Prefix(CompQuality __instance, TraderKindDef trader, PlanetTile forTile, Faction forFaction)
 		{
 			ChangeStockQuality.QualityRange qualityRange = ChangeStockQuality.Get();
 			if (qualityRange == null)

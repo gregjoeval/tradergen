@@ -14,7 +14,7 @@ namespace TraderGen.StockGen
 		
 		public IdeoApparel_SingleDef()
 		{
-			thingDefCountRange = IntRange.one;
+			thingDefCountRange = IntRange.One;
 		}
 
 		public override void ConditionToText(ref StringBuilder b)

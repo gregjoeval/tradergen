@@ -1,5 +1,6 @@
 using System;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace TraderGen.StockGen
@@ -25,7 +26,7 @@ namespace TraderGen.StockGen
 			new CurvePoint(2000f, 0.1f)
 		};
 
-		protected override float Weight(in ThingDef def, in int forTile, in Faction faction) =>
+		protected override float Weight(in ThingDef def, in PlanetTile forTile, in Faction faction) =>
 			SelectionWeight.Evaluate(def.BaseMarketValue);
 	}
 }

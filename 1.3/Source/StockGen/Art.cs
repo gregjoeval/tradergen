@@ -13,7 +13,7 @@ namespace TG.StockGen
 			return def.Minifiable && def.category == ThingCategory.Building && def.thingClass == typeof(Building_Art);
 		}
 
-		protected override float Weight(in ThingDef def, in int forTile, in Faction faction)
+		protected override float Weight(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			return StockGenerator_Art.SelectionWeightMarketValueCurve.Evaluate(def.BaseMarketValue);
 		}

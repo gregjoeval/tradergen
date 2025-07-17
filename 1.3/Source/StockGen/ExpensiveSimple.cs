@@ -49,7 +49,7 @@ namespace TG.StockGen
 			return def.BaseMarketValue / def.VolumePerUnit;
 		}
 
-		protected override bool CanSell(in ThingDef def, in int forTile, in Faction faction)
+		protected override bool CanSell(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			if (_disallowedSale == null)
 			{

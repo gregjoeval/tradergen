@@ -10,7 +10,7 @@ namespace TraderGen.StockGen
 	{
 		public InsectMeat()
 		{
-			thingDefCountRange = IntRange.one;
+			thingDefCountRange = IntRange.One;
 		}
 		protected override bool CanBuy(in ThingDef def)
 		{

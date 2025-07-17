@@ -179,7 +179,7 @@ namespace TG.StockGen
 		/// <param name="forTile">Tile in which the transaction takes place.</param>
 		/// <param name="faction">Faction of the trader.</param>
 		/// <returns>Filtered out list of animals.</returns>
-		private List<PawnKindDef> AcceptablePawnKindDefs(int forTile, Faction faction = null)
+		private List<PawnKindDef> AcceptablePawnKindDefs(PlanetTile forTile, Faction faction = null)
 		{
 			if (!checkTemperature) return pawnKindDefs;
 
@@ -199,7 +199,7 @@ namespace TG.StockGen
 			return pawnKindDefs;
 		}
 
-		public override IEnumerable<Thing> GenerateThings(int forTile, Faction faction = null)
+		public override IEnumerable<Thing> GenerateThings(PlanetTile forTile, Faction faction = null)
 		{
 			UpdateCache();
 

@@ -11,7 +11,7 @@ namespace TG.StockGen
 	{
 		public Skulls()
 		{
-			thingDefCountRange = IntRange.one;
+			thingDefCountRange = IntRange.One;
 		}
 
 		protected override IEnumerable<Thing> TryMakeForStock(ThingDef def, Faction faction)

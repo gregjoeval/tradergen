@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
+using RimWorld.Planet;
 using TraderGen.StockModification;
 using Verse;
 
@@ -42,7 +43,7 @@ namespace TraderGen.StockGen
 			b.Append($"maxQuality: {Enum.GetName(typeof(QualityCategory), maxQuality)}\n");
 		}
 
-		public override IEnumerable<Thing> GenerateThings(int forTile, Faction faction = null)
+		public override IEnumerable<Thing> GenerateThings(PlanetTile forTile, Faction faction = null)
 		{
 			ChangeStockQuality.Set(minQuality, minQuality, maxQuality);
 			foreach (Thing result in base.GenerateThings(forTile, faction))

@@ -75,7 +75,7 @@ namespace TG.StockGen
 				ToText(ref b, "tradeTagsBuy", gen.tradeTagsBuy);
 				ToText(ref b, "tradeTagsSell", gen.tradeTagsSell);
 
-				if (gen.kindCountRange != IntRange.one)
+				if (gen.kindCountRange != IntRange.One)
 				{
 					b.Append($"kindCountRange: {gen.kindCountRange}\n");
 				}
@@ -97,7 +97,7 @@ namespace TG.StockGen
 			{
 				var gen = (StockGenerator_Category) g;
 				b.Append($"categoryDef: {gen.categoryDef}\n");
-				if (gen.thingDefCountRange != IntRange.one)
+				if (gen.thingDefCountRange != IntRange.One)
 				{
 					b.Append($"thingDefCountRange: {gen.thingDefCountRange}\n");
 				}
@@ -175,7 +175,7 @@ namespace TG.StockGen
 
 			DerivedToText(ref b, g);
 
-			if (g.countRange != IntRange.zero)
+			if (g.countRange != IntRange.Zero)
 			{
 				b.Append($"countRange: {g.countRange}\n");
 			}

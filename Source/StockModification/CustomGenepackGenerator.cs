@@ -20,12 +20,12 @@ namespace TraderGen.StockModification
 		/// <summary>
 		/// Number of archite genes to generate.
 		/// </summary>
-		public static IntRange ArchiteGeneCount = IntRange.zero;
+		public static IntRange ArchiteGeneCount = IntRange.Zero;
 
 		/// <summary>
 		/// Number of non-archite genes to generate.
 		/// </summary>
-		public static IntRange NonArchiteGeneCount = IntRange.zero;
+		public static IntRange NonArchiteGeneCount = IntRange.Zero;
 
 		/// <summary>
 		/// Override the name of the genepack.
@@ -38,8 +38,8 @@ namespace TraderGen.StockModification
 		public static void Reset()
 		{
 			Xenotype = null;
-			ArchiteGeneCount = IntRange.zero;
-			NonArchiteGeneCount = IntRange.zero;
+			ArchiteGeneCount = IntRange.Zero;
+			NonArchiteGeneCount = IntRange.Zero;
 			Name = null;
 		}
 

@@ -16,7 +16,7 @@ namespace TG.Mod
 		/// Orbital traders will have a random number of specializations in this interval.
 		/// Set both values to zero to disable specializations.
 		/// </summary>
-		public IntRange OrbitalSpecializations = IntRange.one;
+		public IntRange OrbitalSpecializations = IntRange.One;
 
 		/// <summary>
 		/// Some ideologies will add extra stock to the trader that follows them. For example, ideologies approving

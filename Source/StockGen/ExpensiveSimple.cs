@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Thing = TraderGen.DefOfs.Thing;
 
@@ -48,7 +49,7 @@ namespace TraderGen.StockGen
 			return def.BaseMarketValue / def.VolumePerUnit;
 		}
 
-		protected override bool CanSell(in ThingDef def, in int forTile, in Faction faction)
+		protected override bool CanSell(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			if (_disallowedSale == null)
 			{

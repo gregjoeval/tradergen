@@ -14,7 +14,7 @@ namespace TG.StockGen
 
 		public PsylinkNeuroformer()
 		{
-			thingDefCountRange = IntRange.one;
+			thingDefCountRange = IntRange.One;
 		}
 
 		public override void BeforeGen(in int tile, in Faction faction)
@@ -23,7 +23,7 @@ namespace TG.StockGen
 			_faction = faction;
 		}
 
-		protected override bool CanSell(in ThingDef def, in int forTile, in Faction faction)
+		protected override bool CanSell(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			return base.CanSell(def, forTile, faction) && (_faction == null || _faction.def != FactionDefOf.Empire);
 		}

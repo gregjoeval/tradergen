@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using TraderGen.StockModification;
 using Verse;
 
@@ -7,13 +8,13 @@ namespace TraderGen.StockGen
 {
 	public abstract class CustomGenepack : ConditionMatcher
 	{
-		public IntRange architeGenes = IntRange.zero;
+		public IntRange architeGenes = IntRange.Zero;
 
-		public IntRange nonArchiteGenes = IntRange.zero;
+		public IntRange nonArchiteGenes = IntRange.Zero;
 
 		public CustomGenepack()
 		{
-			thingDefCountRange = IntRange.one;
+			thingDefCountRange = IntRange.One;
 		}
 
 		public override IEnumerable<string> ConfigErrors(TraderKindDef parentDef)
@@ -23,7 +24,7 @@ namespace TraderGen.StockGen
 				yield return error;
 			}
 
-			if (architeGenes == IntRange.zero && nonArchiteGenes == IntRange.zero)
+			if (architeGenes == IntRange.Zero && nonArchiteGenes == IntRange.Zero)
 			{
 				yield return "TraderGen.StockGen.CustomGenepack: cannot generate genepack without genes.";
 			}
@@ -36,7 +37,7 @@ namespace TraderGen.StockGen
 
 		protected abstract bool SetCustomGeneration();
 
-		public override IEnumerable<Thing> GenerateThings(int forTile, Faction faction = null)
+		public override IEnumerable<Thing> GenerateThings(PlanetTile forTile, Faction faction = null)
 		{
 			if (!SetCustomGeneration())
 			{

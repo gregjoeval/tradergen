@@ -35,13 +35,13 @@ namespace TG.StockGen
 			}
 		}
 
-		protected override float Weight(in ThingDef def, in int forTile, in Faction faction)
+		protected override float Weight(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			InitializeMinableResources();
 			return _minableResources.TryGetValue(def, out var value) ? value : 0.0f;
 		}
 
-		protected override bool CanSell(in ThingDef def, in int forTile, in Faction faction)
+		protected override bool CanSell(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			InitializeMinableResources();
 			return _minableResources.ContainsKey(def) && !excludedThingDefs.Contains(def);

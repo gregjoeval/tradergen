@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace TraderGen.StockGen
@@ -13,7 +15,7 @@ namespace TraderGen.StockGen
 			return def.Minifiable && def.category == ThingCategory.Building && def.thingClass == typeof(Building_Art);
 		}
 
-		protected override float Weight(in ThingDef def, in int forTile, in Faction faction)
+		protected override float Weight(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			return StockGenerator_MarketValue.SelectionWeightMarketValueCurve.Evaluate(def.BaseMarketValue);
 		}

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace TraderGen.StockGen
@@ -41,7 +42,7 @@ namespace TraderGen.StockGen
 			return pawn;
 		}
 
-		public override IEnumerable<Thing> GenerateThings(int forTile, Faction faction = null)
+		public override IEnumerable<Thing> GenerateThings(PlanetTile forTile, Faction faction = null)
 		{
 			var developmentalStages = Find.Storyteller.difficulty.ChildrenAllowed
 				? DevelopmentalStage.Child | DevelopmentalStage.Adult

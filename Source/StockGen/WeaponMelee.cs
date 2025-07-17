@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace TraderGen.StockGen
@@ -17,7 +18,7 @@ namespace TraderGen.StockGen
 		/// <param name="forTile">Tile in which the transaction takes place.</param>
 		/// <param name="faction">Faction of the trader.</param>
 		/// <returns>Random weight of the def.</returns>
-		protected override float Weight(in ThingDef def, in int forTile, in Faction faction)
+		protected override float Weight(in ThingDef def, in PlanetTile forTile, in Faction faction)
 		{
 			return StockGenerator_MarketValue.SelectionWeightMarketValueCurve.Evaluate(def.BaseMarketValue);
 		}
