@@ -1,0 +1,13 @@
+# Paths left out of release archives (git archive / scripts/package.sh).
+# Keep in sync with _PublisherPlus.xml.
+.gitattributes export-ignore
+.gitignore export-ignore
+_PublisherPlus.xml export-ignore
+1.3/Source export-ignore
+Source export-ignore
+scripts export-ignore
+PreviewData export-ignore
+ACKNOWLEDGEMENTS.md export-ignore
+CODE_OF_CONDUCT.md export-ignore
+CONTRIBUTING.md export-ignore
+FEATURES.md export-ignore
