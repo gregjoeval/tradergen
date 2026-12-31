@@ -507,10 +507,6 @@
 				<thingDefCountRange>-2~1</thingDefCountRange>
 				<countRange>1</countRange>
 			</li>
-			<li Class="StockGenerator_SingleDef" MayRequire="VanillaExpanded.VWE">
-				<thingDef>VWE_Tool_Whip</thingDef>
-				<countRange>-2~1</countRange>
-			</li>
 			<li Class="TraderGen.StockGen.MultiDef" MayRequire="sarg.rimbees">
 				<thingDefs>
 					<li>RB_Bee_Temperate_Drone</li>

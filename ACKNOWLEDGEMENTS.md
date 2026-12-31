@@ -5,7 +5,7 @@ Developing a RimWorld mod is a huge task that is only made possible because its 
 * **[Andreas Pardeike](https://www.patreon.com/pardeike/posts)** - [Harmony](https://harmony.pardeike.net/)
 * **[Dubs Mods](https://www.patreon.com/dubwise56)** - [Dubs Mods community](https://discord.gg/bajcjsu)
 * **feralhosting** - [Markdown to BBcode](https://feralhosting.github.io/) 
-* **[force-net](https://github.com/force-net)** - [DeepCloner](https://github.com/force-net/DeepCloner)
+* **[force-net](https://github.com/force-net)** - [DeepCloner](https://github.com/force-net/DeepCloner), used up to RimWorld 1.6
 * **[Fluffy](https://steamcommunity.com/id/FluffyMods/myworkshopfiles/?appid=294100)** - [How to report bugs in mods guide](https://steamcommunity.com/sharedfiles/filedetails/?id=725234314)
 * **[FrozenSnowFox](https://steamcommunity.com/id/FrozenSnowFox/myworkshopfiles/?appid=294100)** - [[FSF] Pose For Me](https://steamcommunity.com/sharedfiles/filedetails/?id=1932628728), used for the mod preview image.
 * **[gguake](https://steamcommunity.com/id/gguake/myworkshopfiles/?appid=294100)** - [Optional Name Display](https://steamcommunity.com/sharedfiles/filedetails/?id=2466336893), used for the mod preview image.

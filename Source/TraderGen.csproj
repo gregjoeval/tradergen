@@ -1,164 +1,46 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<ProjectGuid>{4C9431F0-8CE6-11EC-B1E5-0800200C9A66}</ProjectGuid>
 		<RootNamespace>TraderGen</RootNamespace>
 		<AssemblyName>TraderGen</AssemblyName>
 
-		<OutputType>Library</OutputType>
-		<TargetFramework>net472</TargetFramework>
-		<TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+		<!-- RimWorld 1.7 runs on .NET 10. -->
+		<TargetFramework>net10.0</TargetFramework>
+		<Configurations>1.7</Configurations>
+		<!-- "1.7" is not a valid preprocessor symbol, so skip the SDK's automatic configuration define. -->
+		<DisableImplicitConfigurationDefines>true</DisableImplicitConfigurationDefines>
+		<Platforms>x64</Platforms>
 		<PlatformTarget>x64</PlatformTarget>
-		<AppDesignerFolder>Properties</AppDesignerFolder>
-		<DebugSymbols>false</DebugSymbols>
 		<Optimize>true</Optimize>
+		<DebugType>none</DebugType>
 		<WarningLevel>4</WarningLevel>
-		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<Deterministic>true</Deterministic>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+
+		<!-- Assembly attributes live in Properties/AssemblyInfo.cs. -->
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<OutputPath>..\$(Configuration)\Assemblies\</OutputPath>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '1.5|x64' ">
-	  <OutputPath>bin\x64\1.5\</OutputPath>
-	  <PlatformTarget>x64</PlatformTarget>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '1.6|x64' ">
-	  <OutputPath>bin\x64\1.6\</OutputPath>
-	  <PlatformTarget>x64</PlatformTarget>
-	</PropertyGroup>
 
-	<!-- Dependencies and source code common to all supported RimWorld versions. -->
 	<ItemGroup>
-		<Compile Include="Algorithm.cs" />
-		<Compile Include="Debug\DebugActions.cs" />
-		<Compile Include="Debug\GenerateTraderNamesDebugAction.cs" />
-		<Compile Include="Debug\PlaceAllTradeableThingsDebugAction.cs" />
-		<Compile Include="Debug\TestTraderSpecializationDebugAction.cs" />
-		<Compile Include="Debug\TestTraderStockOnlyDebugAction.cs" />
-		<Compile Include="DefOfs\GeneDefOfs.cs" />
-		<Compile Include="DefOfs\JoyKind.cs" />
-		<Compile Include="DefOfs\PreceptGen.cs" />
-		<Compile Include="DefOfs\Thing.cs" />
-		<Compile Include="DefOfs\ThingCategory.cs" />
-		<Compile Include="DefOfs\TraderKindDefs.cs" />
-		<Compile Include="GenExtension.cs" />
-		<Compile Include="Harmony\Caravans\IncidentWorker_TraderCaravanArrival_TryExecuteWorker_Patch.cs" />
-		<Compile Include="Harmony\CompQuality_PostPostGeneratedForTrader_Patch.cs" />
-		<Compile Include="Harmony\Dialog_Trade_DoWindowContents_Patch.cs" />
-		<Compile Include="Harmony\Dialog_SellableItems_CalculateSellableItems_Patch.cs" />
-		<Compile Include="Harmony\DLC\Ideology.cs" />
-		<Compile Include="Harmony\GeneUtility_GenerateGeneSet_Patch.cs" />
-		<Compile Include="Harmony\HarmonyInitialization.cs" />
-
-		<Compile Include="Harmony\HarmonyUtils.cs" />
-
-		<Compile Include="Harmony\ModAssemblies.cs" />
-
-		<Compile Include="Harmony\Mod\DynamicTradeInterface_Window_DynamicTrade_PreOpen_Patch.cs" />
-		<Compile Include="Harmony\Mod\TradeUIRevised.cs" />
-		<Compile Include="Harmony\Orbital\IncidentWorker_OrbitalTraderArrival_TryExecuteWorker_Patch.cs" />
-		<Compile Include="Harmony\Settlements\CaravanArrivalAction_Trade_Arrived_Patch.cs" />
-		<Compile Include="Harmony\Settlements\CaravanVisitUtility_TradeCommand_Patch.cs" />
-		<Compile Include="Harmony\Settlements\Settlement_PostRemove_Patch.cs" />
-		<Compile Include="Harmony\Settlements\SettlementPatchUtil.cs" />
-		<Compile Include="Harmony\Settlements\Settlement_TraderTracker_RegenerateStock_Patch.cs" />
-		<Compile Include="Harmony\Settlements\TransportPodsArrivalAction_Trade_Arrived_Patch.cs" />
-		<Compile Include="Harmony\Mod\TraderShips.cs" />
-		<Compile Include="Harmony\StockGeneration\StockGenerator_RandomCountOf_Patch.cs" />
-		<Compile Include="Harmony\StockGeneration\ThingSetMaker_TraderStock_Generate_Patch.cs" />
-		<Compile Include="Harmony\StockGeneration\Tradeable_TraderWillTrade_Patch.cs" />
-		<Compile Include="Harmony\TraderKindDef_CalculatedCommonality_Patch.cs" />
-		<Compile Include="Harmony\TraderPawns\PawnComponentsUtility_AddAndRemoveDynamicComponents_Patch.cs" />
-		<Compile Include="Harmony\TraderPawns\Pawn_DeSpawn_Patch.cs" />
-		<Compile Include="Harmony\TraderPawns\Pawn_SpawnSetup_Patch.cs" />
-		<Compile Include="Harmony\TradeShip.cs" />
-		<Compile Include="Ideo\IdeoCache.cs" />
-		<Compile Include="Ideo\PreceptGenDef.cs" />
-		<Compile Include="Ideo\PreceptGenExtension.cs" />
-		<Compile Include="Logger.cs" />
-		<Compile Include="Mod\Settings.cs" />
-		<Compile Include="Mod\Mod.cs" />
-		<Compile Include="Properties\AssemblyInfo.cs" />
-		<Compile Include="StockGen\Art.cs" />
-		<Compile Include="StockGen\CustomGenepack.cs" />
-		<Compile Include="StockGen\HemogenicGenepack.cs" />
-		<Compile Include="StockGen\FullHeadApparel.cs" />
-		<Compile Include="StockGen\HighQuality.cs" />
-		<Compile Include="StockGen\HighQualityWeapons.cs" />
-		<Compile Include="StockGen\IdeoApparel_SingleDef.cs" />
-		<Compile Include="StockGen\IdeoArmor.cs" />
-		<Compile Include="StockGen\IdeoColorApparel.cs" />
-		<Compile Include="StockGen\MinableResource.cs" />
-		<Compile Include="StockGen\PreferredApparel.cs" />
-		<Compile Include="StockGen\FactionlessXenotypeGenepack.cs" />
-		<Compile Include="StockGen\Refugees.cs" />
-		<Compile Include="StockGen\Skulls.cs" />
-		<Compile Include="StockGen\VeneratedAnimals.cs" />
-		<Compile Include="StockModification\ChangeStockQuality.cs" />
-		<Compile Include="StockModification\CustomGenepackGenerator.cs" />
-		<Compile Include="StockRule\NoArtificialBodyMods.cs" />
-		<Compile Include="StockRule\NoBodyMods.cs" />
-		<Compile Include="StockRule\NoDrugs.cs" />
-		<Compile Include="StockRule\NoFarmAnimals.cs" />
-		<Compile Include="StockRule\NoLeather.cs" />
-		<Compile Include="StockRule\NoNaturalOrgans.cs" />
-		<Compile Include="StockRule\NoNaturalOrganStock.cs" />
-		<Compile Include="StockRule\NoThingDef.cs" />
-		<Compile Include="StockRule\NoRawVegan.cs" />
-		<Compile Include="StockRule\NoRegularMeat.cs" />
-		<Compile Include="StockRule\NoWoodyStock.cs" />
-		<Compile Include="StockRule\Rule.cs" />
-		<Compile Include="SpecializationCommonality.cs" />
-		<Compile Include="StockGen\Alcohol.cs" />
-		<Compile Include="StockGen\AnimalMultiDef.cs" />
-		<Compile Include="StockGen\ArtificialBodyMod.cs" />
-		<Compile Include="StockGen\BuildingsJoy.cs" />
-		<Compile Include="StockGen\ExpensiveSimple.cs" />
-		<Compile Include="StockGen\Drugs.cs" />
-		<Compile Include="StockGen\PsylinkNeuroformer.cs" />
-		<Compile Include="StockGen\ConditionMatcher.cs" />
-		<Compile Include="StockGen\ExoticAnimalPart.cs" />
-		<Compile Include="StockGen\FoodGluttonous.cs" />
-		<Compile Include="StockGen\FromStuff.cs" />
-		<Compile Include="StockGen\RandomStuffFromCategory.cs" />
-		<Compile Include="StockGen\Grenades.cs" />
-		<Compile Include="StockGen\InsectMeat.cs" />
-		<Compile Include="StockGen\Jewelry.cs" />
-		<Compile Include="StockGen\MultiDef.cs" />
-		<Compile Include="StockGen\StockGen.cs" />
-		<Compile Include="StockGen\StuffFromThingDef.cs" />
-		<Compile Include="StockGen\Util.cs" />
-		<Compile Include="StockGen\Weapon.cs" />
-		<Compile Include="StockGen\WeaponMelee.cs" />
-		<Compile Include="StockGen\WeaponRanged.cs" />
-		<Compile Include="Things\Util.cs" />
-		<Compile Include="TraderKind\Cache.cs" />
-		<Compile Include="TraderKind\TraderKindCategory.cs" />
-		<Compile Include="TraderKind\Util.cs" />
-		<Compile Include="TraderSpecializationDef.cs" />
-		<Reference Include="Assembly-CSharp">
-		  <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
-		</Reference>
-		<Reference Include="System" />
-		<PackageReference Include="Lib.Harmony" Version="2.3.6" ExcludeAssets="runtime" CopyLocal="false"/>
+		<!-- Game assemblies come from the reference package and are never copied to the output. -->
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" ExcludeAssets="runtime" />
+		<PackageReference Include="Lib.Harmony" Version="2.3.6" ExcludeAssets="runtime" />
 		<PackageReference Include="Krafs.Publicizer" Version="1.0.2">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="DeepCloner" Version="0.10.4" />
-		<Reference Include="UnityEngine.CoreModule" CopyLocal="false">
-		  <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-		</Reference>
-		<Reference Include="UnityEngine.TextRenderingModule" CopyLocal="false">
-		  <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
-		</Reference>
 	</ItemGroup>
 
 	<ItemGroup>
 		<!-- Allow access to private definitions in the RimWorld DLL. -->
 		<Publicize Include="Assembly-CSharp" />
 	</ItemGroup>
-
-	<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-
 </Project>
