@@ -1,6 +1,6 @@
 # TraderGen
 
-[![RimWorld](https://img.shields.io/badge/RimWorld-1.5-informational)](https://rimworldgame.com/) [![Steam Downloads](https://img.shields.io/steam/downloads/2804121197)](https://steamcommunity.com/sharedfiles/filedetails/?id=2804121197) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+[![RimWorld](https://img.shields.io/badge/RimWorld-1.7-informational)](https://rimworldgame.com/) [![Steam Downloads](https://img.shields.io/steam/downloads/2804121197)](https://steamcommunity.com/sharedfiles/filedetails/?id=2804121197) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
 [TraderGen](https://steamcommunity.com/sharedfiles/filedetails/?id=2804121197) is a [RimWorld](https://rimworldgame.com/) mod focused on improving trader variety and mod compatibility. Every trader will feel different and unique!
 
@@ -31,7 +31,15 @@ You can find a detailed description of specializations, ideology features, trade
 Development
 ---
 
-To compile this mod on Windows, you will need to install the [.NET Framework 4.7.2 Developer Pack](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472). On Linux the packages you need vary depending on your distribution of choice. Dependencies are managed using NuGet. Your checkout must be placed in the RimWorld/Mods folder to let it find the RimWorld assemblies required for compilation.
+The source in `Source/` targets RimWorld 1.7, which runs on .NET 10. To compile it, install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and run:
+
+```
+dotnet build Source/TraderGen.sln -c 1.7 -p:Platform=x64
+```
+
+This works on Windows and Linux. Dependencies, including the RimWorld reference assemblies, are managed using NuGet, so the checkout does not need to be inside the RimWorld/Mods folder. The compiled assembly is written to `1.7/Assemblies`.
+
+The assemblies for older RimWorld versions are kept prebuilt in their version folders and are not rebuilt from the current source.
 
 Contributions
 ---
