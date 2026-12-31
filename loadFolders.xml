@@ -42,4 +42,15 @@
 		<li IfModActive="Teiwaz.GTGAlpha,Teiwaz.GTGOT">1.6/Mods/GalaxyTradeGroup</li>
 		<li IfModActive="VanillaExpanded.VMemesE">1.6/Mods/VIE_MS</li>
 	</v1.6>
+	<v1.7>
+		<li>1.7</li>
+		<li IfModActive="Ludeon.RimWorld.Royalty">1.7/DLC/Royalty</li>
+		<li IfModActive="Ludeon.RimWorld.Ideology">1.7/DLC/Ideology</li>
+		<li IfModActive="Aelanna.EccentricTech.FusionPower">1.7/Mods/EccentricTechFusionPower</li>
+		<li IfModActive="Owlchemist.SeedsPleaseLite">1.7/Mods/SeedsPleaseLite</li>
+		<li IfModActive="Sarg.AlphaMemes">1.7/Mods/AlphaMemes</li>
+		<li IfModActive="tac.genetrader">1.7/Mods/GeneTrader</li>
+		<li IfModActive="Teiwaz.GTGAlpha,Teiwaz.GTGOT">1.7/Mods/GalaxyTradeGroup</li>
+		<li IfModActive="VanillaExpanded.VMemesE">1.7/Mods/VIE_MS</li>
+	</v1.7>
 </loadFolders>
