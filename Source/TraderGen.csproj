@@ -30,6 +30,7 @@
 	<!-- Dependencies and source code common to all supported RimWorld versions. -->
 	<ItemGroup>
 		<Compile Include="Algorithm.cs" />
+		<Compile Include="CloneUtil.cs" />
 		<Compile Include="Debug\DebugActions.cs" />
 		<Compile Include="Debug\GenerateTraderNamesDebugAction.cs" />
 		<Compile Include="Debug\PlaceAllTradeableThingsDebugAction.cs" />
@@ -145,7 +146,6 @@
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="DeepCloner" Version="0.10.4" />
 		<Reference Include="UnityEngine.CoreModule" CopyLocal="false">
 		  <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
 		</Reference>
